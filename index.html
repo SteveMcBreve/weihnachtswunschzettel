@@ -12,6 +12,8 @@ section{flex-wrap:wrap;gap:14px}section div{flex-wrap:wrap}#add,.primary{backgro
 #empty span{font-size:38px}#editor{width:min(440px,93%);padding:24px}label{display:block;font-weight:bold;font-size:14px;margin:17px 0}input,textarea{width:100%;margin-top:7px;border:1px solid #acb7c5;padding:11px;border-radius:10px;font:16px Arial;color:inherit}textarea{resize:vertical}form div,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools{margin-top:18px;border-top:1px solid #ede8dd;padding-top:12px}.tools button,.tools a{font-size:13px;border:0;padding:4px;color:#983043}
 #help,form p,#status{font-size:14px}#help{margin:28px auto;max-width:760px;line-height:1.55}summary{cursor:pointer;font-weight:bold}aside{overflow-wrap:anywhere}#status:empty,#err:empty{display:none}#err{color:#98203a}#surprise:disabled{opacity:.7;cursor:default}
 @media(max-width:700px){small{margin-top:24px}.people{margin:0 auto 15px}section div{gap:6px}section button,#add{padding:10px 12px;font-size:13px}#add{order:-1}h1{max-width:310px}#night{bottom:-5px}}
+#editor{width:min(490px,94%);max-height:92dvh}#editor label{margin:12px 0}#editor .picture{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px}#sample{border-radius:16px;display:grid;place-items:center;aspect-ratio:1}#sample svg{width:100%}#motif{width:100%;margin:7px 0;border-radius:10px;padding:9px 5px;color:inherit;background:white;font-size:16px;border:1px solid #acb7c5}#detected{font-weight:normal;display:block;font-size:13px;color:#516073}#editor p{margin-bottom:13px}
+@media(max-width:450px){#editor{padding:16px}#editor .picture{grid-template-columns:80px minmax(0,1fr);gap:10px}}
 </style>
 <header><svg id="night" viewBox="0 0 1600 500" preserveAspectRatio="none" aria-hidden="true"></svg>
 <nav><b><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="#ffda91" stroke-width="2" stroke-linejoin="round"><path d="M15 5L7 15H11L4 23H26L19 15H23ZM15 23V29M10 29H20"/><circle cx="15" cy="3" r="2"/></svg>Winterpost</b><button id="snow"></button></nav>
@@ -24,6 +26,7 @@ section{flex-wrap:wrap;gap:14px}section div{flex-wrap:wrap}#add,.primary{backgro
 <label>Wunsch<input id="name" required maxlength="80" placeholder="z. B. ein neues Würfelset"></label>
 <label>Shop-Link (optional)<input id="url" type="url" maxlength="700" placeholder="https://…" pattern="https://.+" title="Bitte einen Link mit https:// eingeben"></label>
 <label>Beschreibung (optional)<textarea id="note" rows="3" maxlength="280"></textarea></label>
+<div class="picture"><div id="sample"></div><label>Illustration<select id="motif"></select><span id="detected" aria-live="polite"></span></label></div>
 <p>Du speicherst den Wunsch in diesem Browser. Anschließend kannst du ihn über GitHub öffentlich teilen.</p>
 <p id="err" role="alert"></p><div><button class="primary">Wunsch speichern</button><button type="button" id="cancel">Abbrechen</button></div></form></dialog>
 <footer>✧ &nbsp; Frohe Weihnachten! &nbsp; ✧</footer>
@@ -105,6 +108,69 @@ const escapeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const key='winterpost2026.drafts'
 let drafts=read(key),published=[],person,items,fav,only,last,editing,loadError=''
 const giftArt='<rect x="49" y="66" width="122" height="83" rx="7" fill="#b3374b"/><path d="M110 57C30 58 68 -25 110 57C152 -25 190 58 110 57" fill="#f3c572"/><rect x="40" y="54" width="140" height="26" rx="5" fill="#db4959"/><path d="M97 54H123V149H97Z" fill="#ffe29a"/>'
+const motifs=new Map()
+function motif(id,label,words,draw){motifs.set(id,{label,words,draw})}
+const gold='#ffce6b',snowWhite='#fff9e9',dark='#292547'
+const pathArt=(d,c='none',weight=2.6)=>`<path d="${d}" fill="${c}" stroke-width="${weight}" stroke-linecap="round"/>`
+const oval=(x,y,r,c,h=r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${c}"/>`
+const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const starArt=(x,y,k=1)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 -16L5 -5L16 -4L8 4L10 15L0 9L-10 15L-8 4L-16 -4L-5 -5Z" fill="${gold}"/>`
+const repeatArt=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+motif('dice','Würfel','wurfelseife|wurfel|dice|d20|w20|dnd|dungeons',()=>gifts[0][5])
+motif('resin','Resin','resin|druckharz|elegoo.water',()=>gifts[1][5])
+motif('wash','Waschstation','mercury.x|wash.and.cure',()=>gifts[2][5])
+motif('space','Raumschiff','raumschiff|spaceship|weltraum|star.wars|raumfahre',()=>gifts[3][5])
+motif('tray','Sternentablett','tablett|sternteller',()=>gifts[4][5])
+motif('game','Controller','controller|playstation|xbox|nintendo|gamepad|dualsense|gaming|videospiel|switch|ps5|steam',c=>
+ pathArt('M52 56Q61 34 88 46L132 46Q160 34 170 56Q205 145 171 143Q158 143 139 112H81Q60 145 48 143Q15 145 52 56Z',c)+box(92,52,36,23,6,dark)+pathArt('M61 65H70V56H79V65H88V74H79V83H70V74H61Z',snowWhite)+oval(92,97,11,dark)+oval(128,97,11,dark)+[gold,'#f08997',snowWhite,'#97e0cf'].map((v,i)=>oval(145+Math.cos(i*1.57)*12,70+Math.sin(i*1.57)*12,5,v)).join(''))
+motif('books','Bücher','buch|bucher|^books?| books?|roman|manga|comic|lekture|kindle|horbuch',c=>
+ [0,1,2].map((i)=>`<g transform="translate(${i===1?10:0} ${32+i*38}) rotate(${i===0?-5:0} 105 28)">`+box(38,0,131,36,10,[c,'#32877e','#b24555'][i])+box(64,6,108,24,5,snowWhite)+pathArt('M79 14H169M98 22H169','none',1)+starArt(51,18,.55)+(i===2?pathArt('M120 18H139V47L130 40L120 47Z',gold):'')+'</g>').join(''))
+motif('phones','Kopfhörer','kopfhorer|headphones|headset|airpods|earbuds|musik|bluetooth',c=>
+ pathArt('M47 100C30 -13 190 -13 173 100H158C175 9 45 9 62 100Z',c)+[0,1].map(i=>`<g transform="translate(${220*i} 0) scale(${i?-1:1} 1)">`+box(34,80,40,58,18,c)+box(65,73,23,71,10,dark)+starArt(50,108,.75)+'</g>').join(''))
+motif('camera','Kamera','kamera|camera|foto|instax|polaroid',c=>box(50,44,28,12,4,gold)+pathArt('M72 60L86 32H136L150 60Z',c)+box(32,54,156,88,16,c)+box(33,76,154,39,2,dark)+oval(113,96,39,snowWhite)+oval(113,96,31,dark)+oval(113,96,21,'#4884a6')+oval(105,88,7,snowWhite)+box(151,61,23,12,3,gold))
+motif('phone','Smartphone','handy|iphone|smartphone|samsung|pixel.phone|ipad|tablet',c=>box(65,12,90,144,15,dark)+box(71,18,78,132,11,c)+box(92,21,36,7,4,dark)+oval(113,139,4,snowWhite)+starArt(110,80,1.8)+starArt(135,52,.5))
+motif('candle','Kerze','kerze|candle|duftlicht',c=>pathArt('M111 14Q77 57 110 61Q139 51 111 14Z',gold)+pathArt('M110 77V45')+box(61,64,98,84,12,c)+pathArt('M61 69Q61 59 73 59H148Q160 60 159 73Q158 85 146 77V96Q139 107 133 96V76Q120 86 110 77Q94 69 88 86V92Q80 103 74 92V77Q61 84 61 69Z',snowWhite)+starArt(111,115,1.25))
+motif('jewel','Schmuck','schmuck|kette|ring$|ring |armband|jewel|collier|ohrring|anhanger',c=>pathArt('M39 23Q63 80 110 85Q157 80 181 23','none',6)+'<path d="M39 23Q63 80 110 85Q157 80 181 23" stroke="#ffce6b" fill="none" stroke-width="3"/>'+oval(110,88,10,gold)+pathArt('M75 111L89 94H131L145 111L110 149Z',c)+pathArt('M75 111H145M89 94L110 149L131 94M97 111L110 94L124 111','none',1.5)+starArt(161,96,.7))
+motif('perfume','Parfüm','parfum|parfume|perfume|duft|kosmetik|beauty|make.up|nagellack',c=>box(82,15,56,30,7,gold)+box(95,44,30,18,3,dark)+box(52,59,116,91,20,snowWhite)+box(60,79,100,63,14,c)+oval(110,106,27,snowWhite)+starArt(110,105))
+motif('knit','Pullover','pulli|pullover|hoodie|shirt|kleidung|sweater|sweatshirt',c=>pathArt('M85 28L53 42L20 105L49 120L68 82V147H152V82L171 120L200 105L167 42L135 28Q110 58 85 28Z',c)+pathArt('M68 131H152M76 33Q110 77 144 33M30 92L55 106M165 106L190 92')+starArt(110,94,1.65))
+motif('bag','Tasche','tasche|rucksack|handbag|backpack|geldborse',c=>pathArt('M76 79V54C76 4 144 4 144 54V79','none',10)+pathArt('M50 56H170L184 147H36Z',c)+pathArt('M50 56Q110 137 170 56Z',snowWhite)+box(99,84,22,25,5,gold))
+motif('mug','Tasse','tasse|becher|kaffee|coffee|^tee| tee|kakao|mug|schokolade',c=>pathArt('M137 76C206 47 206 146 137 127L140 112C187 127 182 72 140 94Z',c)+pathArt('M46 63H155V107Q155 149 108 149H91Q46 149 46 107Z',c)+oval(100,63,55,snowWhite,11)+oval(100,65,46,'#754335',7)+pathArt('M75 44Q84 36 75 29Q69 23 78 15M102 42Q111 31 102 23M127 44Q136 36 127 29Q121 23 130 15')+starArt(101,108,1.35))
+motif('bear','Teddybär','kuschel|teddy|stofftier|plusch|plush|barchen',c=>oval(110,112,44,'#cf9162',39)+oval(110,113,28,'#ffe7c0',32)+[62,158].map(x=>oval(x,123,24,'#c78555',29)+oval(x,127,15,'#ffdeb4',19)).join('')+[70,150].map(x=>oval(x,39,23,'#d79865')+oval(x,39,13,'#ffe7c0')).join('')+oval(110,62,50,'#d79865',43)+oval(92,56,4,dark)+oval(128,56,4,dark)+oval(110,77,22,'#ffdeb4',17)+oval(110,72,8,dark,5)+pathArt('M110 76V81Q103 88 99 81M110 81Q116 88 121 81')+pathArt('M110 109L88 98V121L110 109L132 98V121Z',c)+oval(110,109,7,gold))
+motif('paint','Malpalette','farben|pinsel|zeichnen|malen|bastel|stifte|paint|aquarell|kunst',c=>pathArt('M112 25C24 20 1 152 98 149C125 149 104 110 137 112C212 116 178 23 112 25Z','#ffdeac')+[c,'#339982',gold,'#d45361'].map((v,i)=>oval([72,60,78,113][i],[119,84,56,45][i],12,v)).join('')+pathArt('M99 142L150 63L162 73Z',c)+pathArt('M150 63Q144 47 184 25Q183 69 162 73Z',dark)+pathArt('M144 71L151 59L166 69L158 82Z',gold))
+motif('brick','Bausteine','^lego| lego|baustein|klemmbaustein|bausatz|puzzle|modellbau',c=>[0,1].map(i=>`<g transform="translate(${i?13:-12} ${i?60:0})">`+repeatArt(3,n=>box(61+n*35,21,25,18,4,gold))+pathArt('M50 34L75 24H183L158 34Z',gold)+pathArt('M158 34L183 24V83L158 94Z','#833f53')+box(50,34,108,60,3,i?c:'#cc4b54')+starArt(104,63,1.1)+'</g>').join(''))
+motif('ticket','Gutschein','gutschein|ticket|konzert|kino|event|erlebnis|voucher|eintritt',c=>pathArt('M30 44H190V74C168 74 168 102 190 102V132H30V102C52 102 52 74 30 74Z',c)+starArt(91,88,1.7)+repeatArt(6,n=>pathArt('M140 '+(47+n*15)+'v7'))+pathArt('M157 61V116M164 61V116'))
+motif('gift','Geschenkpaket','geschenkbox|paket',c=>giftArt.replaceAll('#b3374b',c).replaceAll('#db4959',c))
+motif('ornament','Weihnachtskugel','kugel|weihnachtsschmuck',(c,title)=>oval(110,20,11,gold)+box(93,26,34,21,4,gold)+oval(110,96,57,c)+pathArt('M61 70Q110 91 159 70M61 122Q110 101 159 122',snowWhite)+starArt(110,56,.7)+starArt(110,136,.7)+`<text x="110" y="106" text-anchor="middle" fill="#fff9e9" stroke="none" font-family="Georgia,serif" font-size="29" font-weight="bold">${escapeText((title.match(/[\p{L}\p{N}]+/gu)||[]).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase()||'✦')}</text>`)
+function choose(w){
+ if(motifs.has(w.motif))return w.motif
+ let slug=''
+ try{slug=decodeURIComponent(new URL(w.url).pathname)}catch{}
+ for(const source of [w.title,slug,w.note]){
+ const value=(source||'').toLowerCase().replaceAll('ue','u').replaceAll('oe','o').replaceAll('ae','a').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')
+ for(const [id,m] of motifs)if(new RegExp(m.words).test(value))return id
+ }
+ return 'ornament'
+}
+function illustration(w){
+ const id=choose(w)
+ let hash=0
+ for(const ch of w.title+w.url)hash=(Math.imul(hash,31)+ch.codePointAt(0))>>>0
+ const [ink,paper]=[['#bb4052','#fbe6dd'],['#348880','#dbefe9'],['#8260bb','#eee3fa'],['#487fb5','#e2edfb'],['#b05389','#f7e1ef'],['#357b9b','#faebd3']][hash%6]
+ const drawing=motifs.get(id).draw(ink,w.title)
+ const tilt=id==='ornament'?0:((hash>>>6)%13)-6
+ return [paper,'<g transform="rotate('+tilt+' 110 86)">'+drawing+'</g>',motifs.get(id).label]
+}
+const dropdown=$('#motif')
+dropdown.innerHTML='<option value="auto">Automatisch</option>'+[...motifs].sort((a,b)=>a[1].label.localeCompare(b[1].label,'de')).map(([id,m])=>'<option value="'+id+'">'+m.label+'</option>').join('')
+function preview(){
+ const [paper,art,label]=illustration({title:$('#name').value.trim(),url:$('#url').value.trim(),note:$('#note').value.trim(),motif:dropdown.value})
+ $('#sample').style.background=paper
+ $('#sample').innerHTML='<svg viewBox="0 0 220 170" aria-hidden="true"><g stroke="#292547" stroke-width="2" stroke-linejoin="round">'+art+'</g></svg>'
+ $('#detected').textContent=dropdown.value==='auto'?'Automatisch · '+label:label
+}
+$('form').oninput=preview
+dropdown.onchange=preview
+
 function validLink(url){
  if(!url)return true
  try{const u=new URL(url);return /^https:\/\//.test(url)&&!u.username&&!u.password&&u.protocol==='https:'&&url.length<=700}catch{return false}
@@ -112,16 +178,16 @@ function validLink(url){
 function issueWish(issue){
  if(issue.pull_request||issue.state!=='open'||(issue.user.login!=='SteveMcBreve'&&!issue.labels.some(l=>l.name==='Wunsch')))return
  const match=/^\[(Steve|Lici)\] (.+)$/.exec(issue.title)
- const body=(issue.body||'').replaceAll('\r','').trim().match(/^<!-- winterpost:([a-f0-9-]{36}) -->\nLink: ([^\n]+)(?:\n\n([\s\S]*))?$/)
+ const body=(issue.body||'').replaceAll('\r','').trim().match(/^<!-- winterpost:([a-f0-9-]{36})(?: motif=([a-z]+))? -->\nLink: ([^\n]+)(?:\n\n([\s\S]*))?$/)
  if(!match||!body)return
- const [,name,title]=match,[,id,link,note='']=body,url=link==='-'?'':link
+ const [,name,title]=match,[,id,motif,link,note='']=body,url=link==='-'?'':link
  if(!title.trim()||title.length>80||note.length>280||!validLink(url))return
- return {person:name.toLowerCase(),title,id,url,note,number:issue.number}
+ return {person:name.toLowerCase(),title,id,url,note,motif,number:issue.number}
 }
 function shareLink(w){
  const u=new URL('https://github.com/'+repo+'/issues/new')
  u.searchParams.set('title','['+names[w.person]+'] '+w.title)
- u.searchParams.set('body','<!-- winterpost:'+w.id+' -->\nLink: '+(w.url||'-')+'\n\n'+w.note)
+ u.searchParams.set('body','<!-- winterpost:'+w.id+(motifs.has(w.motif)?' motif='+w.motif:'')+' -->\nLink: '+(w.url||'-')+'\n\n'+w.note)
  return escapeText(u.href)
 }
 function favKey(){return person==='steve'?'steveXmas26':'liciXmas26'}
@@ -129,7 +195,7 @@ function card(i,actions=true){
  const w=items[i],id=w.id
  const controls=!actions||w.base?'':w.number?'<div class="tools"><a target="_blank" rel="noopener noreferrer" href="https://github.com/'+repo+'/issues/'+w.number+'">GitHub-Eintrag ↗</a></div>':
  '<div class="tools"><button data-edit="'+i+'">Bearbeiten</button><button data-remove="'+i+'">Löschen</button><a target="_blank" rel="noopener noreferrer" href="'+shareLink(w)+'">Auf GitHub teilen ↗</a></div>'
- let [title,shop,info,url,bg,art]=w.base||[w.title,(w.number?'':'Nur hier · ')+(w.url?new URL(w.url).hostname:'Wunsch'),w.note,w.url,person==='lici'?'#f7dfe7':'#dceee9',giftArt]
+ let [title,shop,info,url,bg,art]=w.base||[w.title,(w.number?'':'Nur hier · ')+(w.url?new URL(w.url).hostname:'Wunsch'),w.note,w.url,...illustration(w)]
  ;[title,shop,info,url]=[title,shop,info,url].map(escapeText)
 return `<figure style="background:${bg}"><svg viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="155" rx="68" ry="7" fill="#19284b14"/><path fill="#fff" d="M22 33l3 10 8 3-8 3-3 10-3-10-8-3 8-3ZM192 55l3 7 6 3-6 2-3 8-2-8-7-2 7-3ZM34 121l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/><g stroke="#292547" stroke-width="2" stroke-linejoin="round">${art}</g></svg><button data-i="${i}" aria-label="${title} merken" aria-pressed="${fav.includes(id)}">${heart}</button></figure><aside><strong>${shop}</strong><h3>${title}</h3><p>${info}</p>${url?'<a target="_blank" rel="noopener noreferrer" href="'+url+'">Zum Shop ↗</a>':''}${controls}</aside>`
 }
@@ -162,7 +228,7 @@ function edit(w){
  editing=w
  $('#editTitle').textContent='Wunsch für '+names[person]+(w?' bearbeiten':' hinzufügen')
  $('#name').value=w?.title||'';$('#url').value=w?.url||'';$('#note').value=w?.note||''
- $('#err').textContent='';editor.showModal();$('#name').focus()
+ dropdown.value=motifs.has(w?.motif)?w.motif:'auto';preview();$('#err').textContent='';editor.showModal();$('#name').focus()
 }
 $('#add').onclick=()=>edit()
 $('#cancel').onclick=()=>editor.close()
@@ -174,7 +240,7 @@ $('form').onsubmit=e=>{
  e.preventDefault()
  const title=$('#name').value.trim(),url=$('#url').value.trim(),note=$('#note').value.trim()
  if(!title||!validLink(url)){$('#err').textContent='Bitte einen Namen und bei Bedarf einen gültigen HTTPS-Link ohne Zugangsdaten eintragen.';return}
- const w={person,title,url,note,id:editing?.id||crypto.randomUUID()}
+ const w={person,title,url,note,motif:dropdown.value,id:editing?.id||crypto.randomUUID()}
  if(!save(editing?drafts.map(d=>d.id===w.id?w:d):[...drafts,w]))return
  only=false;editor.close();render()
  const row=$('#grid').children[items.findIndex(i=>i.id===w.id)]
