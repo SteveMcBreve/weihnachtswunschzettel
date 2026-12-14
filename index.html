@@ -1,0 +1,107 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Steves Wunschzettel · Weihnachten 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#13294a;font:16px Arial,sans-serif}header{position:relative;isolation:isolate;text-align:center;height:clamp(420px,31.25vw,580px);overflow:hidden;color:#fff9e9;background:#081732}#night{position:absolute;inset:0;width:100%;height:100%;z-index:-2}button,a{cursor:pointer;font:600 15px Arial;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;text-decoration:none;background:none;transition:.2s}button:hover,a:hover{transform:translateY(-2px)}nav,main{width:min(1120px,89%);margin:auto}nav{display:flex;justify-content:space-between;padding-top:24px;align-items:center}nav b{font: bold 23px Georgia;display:flex;align-items:center;gap:10px}nav button{border:1px solid #ffffff50;background:#ffffff0c;padding:9px 15px;border-radius:25px;font-size:13px}svg{vertical-align:middle}
+small{display:block;color:#ffdc95;text-transform:uppercase;font:bold 12px Arial;letter-spacing:3px;margin-top:clamp(36px,3.8vw,80px)}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(50px,5.25vw,98px);letter-spacing:-.045em;margin:14px 0 27px;font-weight:normal}.red{background:#bc303e;color:white;border-radius:32px;padding:15px 24px;box-shadow:0 4px 0 #781f2b}.red:hover{background:#d03c49}
+section{display:flex;align-items:center;justify-content:space-between;margin:12px 0 24px}h2{font-size:34px;margin:0;letter-spacing:-1px}section button{padding:10px 18px;font-size:14px;border:1px solid #dedbd4;border-radius:40px}section div{display:flex;gap:8px}section button[aria-pressed=true]{background:#13294a;color:white;border-color:#13294a}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}article,dialog{background:white;border-radius:21px;overflow:hidden;border:1px solid #e8e4da;box-shadow:0 5px 13px #12294a08;color:inherit}article{display:flex;flex-direction:column}figure{position:relative;margin:0;display:grid;place-items:center;height:205px}figure button,#close{position:absolute;right:14px;top:14px;border-radius:50%;background:#fffc;width:39px;height:39px}figure button[aria-pressed=true]{color:#bf3246}figure button[aria-pressed=true] svg{fill:currentColor}figure>svg{height:92%;width:80%;transition:.35s}article:hover figure>svg{transform:scale(1.05)}aside{padding:22px;display:flex;flex-direction:column;flex:1}strong{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#a4343b}h3{font-size:24px;margin:8px 0 0;letter-spacing:-.6px}p{line-height:1.55;color:#516073;margin:11px 0 22px;font-size:15px}a{margin-top:auto;align-self:start;border-bottom:1px solid #b1bdc9;padding-bottom:4px}footer{text-align:center;padding:56px 0;color:#9e3841;font:italic 22px Georgia}dialog{padding:0;width:min(380px,92%);overflow:auto}dialog::backdrop{background:#05132cc9}dialog figure button{display:none}#close{font-size:25px}#again{margin:0 22px 24px;color:#a4343b}i{position:absolute;border-radius:50%;background:white;animation:fall linear infinite;pointer-events:none;top:-10px;z-index:-1}@keyframes fall{to{transform:translate(40px,590px)}}.still i{animation-play-state:paused}
+@media(max-width:950px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){#grid{grid-template-columns:1fr}section{flex-wrap:wrap;gap:16px;margin-top:20px}h2{font-size:30px}h1{font-size:clamp(40px,10.8vw,56px);max-width:370px;margin:12px auto 20px;line-height:1}header{height:470px;background:linear-gradient(#081732,#214977)}#night{height:300px;top:auto;width:960px;left:auto;right:-118px;mask-image:linear-gradient(transparent,#000 36%)}small{margin-top:42px;font-size:10px}nav b{font-size:20px}nav button{font-size:12px;padding:8px 10px}.red{font-size:14px;padding:13px 18px}figure{height:194px}}
+</style>
+<header><svg id="night" viewBox="0 0 1600 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+<nav><b><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="#ffda91" stroke-width="2" stroke-linejoin="round"><path d="M15 5L7 15H11L4 23H26L19 15H23ZM15 23V29M10 29H20"/><circle cx="15" cy="3" r="2"/></svg>Winterpost</b><button id="snow"></button></nav>
+<small>✦ &nbsp; Weihnachten 2026 &nbsp; ✦</small><h1>Steves Wunschzettel</h1><button class="red" id="surprise"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8H22V12H2ZM4 12V22H20V12M12 8V22M12 8C1 8 5 -5 12 8C19 -5 23 8 12 8"/></svg>Überrasch mich</button></header>
+<main><section><h2>Meine Wünsche</h2><div><button id="all">Alle (5)</button><button id="saved"></button></div></section><div id="grid"></div></main>
+<footer>✧ &nbsp; Frohe Weihnachten! &nbsp; ✧</footer>
+<dialog><div id="pick"></div><button id="close" aria-label="Schließen">×</button><button id="again">Noch einmal würfeln ↻</button></dialog>
+<script>
+let seed=2012
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+let art='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081732"/><stop offset=".58" stop-color="#214977"/><stop offset="1" stop-color="#799ec3"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe8ac" stop-opacity=".6"/><stop offset="1" stop-color="#ffdc90" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="500" fill="url(#sky)"/>'
+function path(d,c){art+='<path d="'+d+'" fill="'+c+'"/>'}
+function circle(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+for(let i=0;i<320;i++){
+ let x=rand()*1600,y=rand()*410,r=rand()*1.7
+ circle(x,y,r,'#ffffffaa')
+ if(i%11==0 && Math.abs(x-800)>280)art+='<path transform="translate('+x+' '+y+')" d="M0 -9 Q1 0 6 0 Q1 1 0 9 Q-1 1 -6 0 Q-1 0 0 -9" fill="#ffda91"/>'
+}
+circle(1210,132,132,'url(#glow)');circle(1210,132,46,'#fff1c8')
+path('M0 235L180 180 353 293 460 248 620 346 909 360 1122 276 1160 280 1375 158 1600 241V500H0Z','#365c89')
+function tree(x,y,h,c,snow){
+ art+='<g transform="translate('+x+' '+y+') scale('+h/100+')">'
+ for(let i=0;i<6;i++){
+ let w=7+i*3,t=-100+i*13
+ path('M0 '+t+' q'+w*.7+' 21 '+w+' 25 q-5 0 -7 -1 l4 4 q-10 0 -'+(w-3)+' -3 q-10 5 -'+(w-3)+' 3 l4 -4 l-7 1Z',c)
+ if(snow)path('M0 '+t+' Q-'+w*.58+' '+(t+17)+' -'+w+' '+(t+25)+' l6 -2 1 2 5 -6 2 1Z',snow)
+ }
+ art+='</g>'
+}
+for(let i=0;i<205;i++){
+ let x=i*8;tree(x,394+36*Math.sin(x/90),35+rand()*65,'#22456c')
+}
+path('M0 356 Q280 308 690 422 Q960 433 1370 314 L1600 364V500H0Z','#8eb1d1')
+for(let i=0;i<95;i++){
+ let x=rand()*1600;tree(x,410-54*Math.cos(x/245),50+rand()*113,'#112f54','#51769b')
+}
+function house(x,y,k){
+ art+='<g transform="translate('+x+' '+y+') scale('+k+')">'
+ for(let i=0;i<12;i++)circle(51-i*i*.46,-92-i*6,5+i*.74,'#bcd5eb24')
+ path('M-80 0V-45L-40 -95 3 -46H85V0Z','#9a5142')
+ path('M0 0V-48H85V0Z','#512e37')
+ path('M45 -65V-104H60V-65Z','#844137')
+ path('M-40 -96H55L96 -43H0Z','#22334e')
+ path('M-93 -43L-43 -103Q-38 -108 56 -103L98 -49Q100 -39 83 -43L2 -44L-40 -88L-82 -39Q-92 -34 -93 -43','#e4f2ff')
+ path('M-52 0V-39H-30V0Z','#44293a')
+ for(let [a,b] of [[-48,-65],[-75,-35],[-24,-35],[14,-36],[53,-36]]){
+ circle(a+8,b+10,31,'url(#glow)')
+ art+='<rect x="'+a+'" y="'+b+'" width="16" height="20" fill="#ffca65"/>'
+ path('M'+(a+7)+' '+b+'h2v20h-2Z M'+a+' '+(b+9)+'h16v2h-16Z','#874337')
+ }
+ for(let i=0;i<10;i++)circle(4+i*9,-42+Math.sin(i)*2,2,'#ffec92')
+ art+='</g>'
+}
+house(440,391,.59);house(1081,399,.58);house(1280,357,1.15);house(294,365,1)
+path('M0 363 Q230 328 513 395 T1110 389 Q1380 315 1600 372V500H0Z','#c6def2')
+for(let x of [28,79,139,203,381,503,1450,1513,1586,1395,1159])tree(x,396+rand()*34,Math.abs(x-800)*.48-88+rand()*72,'#0c2543','#92b7d6')
+path('M0 385Q203 361 490 423T1090 422Q1450 355 1600 398V500H0Z','#e7eff6')
+for(let x of [0,98,173,1490,1555,1600])tree(x,460,180+rand()*171,'#091c36','#c2dbed')
+path('M0 422C320 391 433 485 825 455S1350 403 1600 432V500H0Z','#faf8f2')
+document.querySelector('#night').innerHTML=art
+</script><script>
+const gifts=[
+['Mystery-Würfelseife','World of Dice','Eine Seife mit einem versteckten Würfel. Welcher es ist, zeigt sich erst beim Händewaschen.','https://worldofdice.de/products/mystery-wurfelseife-inkl-xmas-editionen?variant=56661916778761','#eae3f6',
+`<g transform="rotate(-13 110 90)"><path fill="#8960bd" d="M37 67L77 25 139 26 177 68 159 131 103 151 49 129Z"/><path fill="#b488e3" d="M37 67L77 25 139 26 177 68 105 53Z"/><path fill="#7145aa" d="M49 129L66 82 143 82 159 131 103 151Z"/><path fill="#ca9ae9" d="M66 82L105 53 143 82Z"/><path fill="#945bce" d="M66 82H143L103 139Z"/><path fill="none" stroke="#f8dca6" d="M37 67L66 82 77 25 105 53 139 26 143 82 177 68M49 129L103 139 159 131M66 82L103 139 143 82Z"/><text x="104" y="108" font-size="27" text-anchor="middle" fill="#fff2c4" stroke="none">20</text></g><g fill="#ffffff85" stroke="white"><circle cx="168" cy="122" r="18"/><circle cx="186" cy="99" r="9"/><circle cx="49" cy="40" r="10"/><circle cx="68" cy="18" r="5"/></g>`],
+['Water Washable Resin V2.0','ELEGOO','Wasserwaschbares Harz für meine nächsten Miniaturen aus dem 3D-Drucker.','https://de.elegoo.com/products/elegoo-water-washable-resin-v-2-0?variant=43687784513675','#dceee9',
+`<g transform="rotate(10 110 85)"><rect x="85" y="10" width="50" height="27" rx="5" fill="#343841"/><path fill="#282d35" d="M87 34H133Q135 44 147 50Q154 54 154 65V143Q154 155 144 155H76Q66 155 66 143V65Q66 54 74 50Q85 43 87 34Z"/><path stroke="#555f68" stroke-width="5" d="M77 62L90 47M92 16V28M100 16V28M108 16V28"/><path fill="#eaf7f4" d="M66 68H154V139H66Z"/><path fill="#269dac" stroke="none" d="M67 103L153 91V138H67Z"/><g stroke="none" font-family="Arial" font-weight="bold" text-anchor="middle"><text x="110" y="87" font-size="16">ELEGOO</text><text x="110" y="119" fill="white" font-size="15">RESIN</text><text x="110" y="131" fill="white" font-size="9">V2.0</text></g></g>`],
+['Mercury X Bundle','ELEGOO','Zwei Stationen zum Waschen und Aushärten meiner 3D-Drucke.','https://de.elegoo.com/products/elegoo-mercury-x-bundle-washing-and-curing-machine','#f9e8d2',
+`<g fill="#31394a"><rect x="23" y="108" width="84" height="34" rx="6"/><rect x="114" y="113" width="85" height="34" rx="6"/></g><rect x="28" y="32" width="74" height="81" rx="6" fill="#bdd5da"/><path d="M36 40V100H94V40M36 53H94M36 66H94M36 79H94M36 92H94M51 40V100M66 40V100M81 40V100" fill="none" stroke="#728e9e"/><rect x="22" y="23" width="86" height="15" rx="5" fill="#455263"/><rect x="118" y="28" width="77" height="91" rx="6" fill="#ffb135"/><path fill="#ca6218" stroke="#ae571d" d="M135 40H148V101H135ZM166 40H179V101H166Z"/><ellipse cx="157" cy="104" rx="32" ry="7" fill="#ef8533"/><path stroke="#ffdf94" stroke-width="6" d="M127 38V94"/><g fill="#94dbe6"><circle cx="87" cy="127" r="8"/><circle cx="179" cy="132" r="8"/><path d="M36 124H61V131H36ZM127 129H152V136H127Z"/></g>`],
+['Raumschiff aus Holz','Temu','Ein dreidimensionales Holzpuzzle zum Zusammenbauen und Aufstellen.','https://www.temu.com/de/3d-holz-weltraumkampf-puzzle-kit-montage-raumschiff-modell-handgefertigtes-holzbauset-mit-prasentationsstander-schreibtischdeko-fur-hobby--g-606736186473980.html?_oak_rec_sku=109379395271219&spec_gallery_id=46670800674','#dce8f6',
+`<g stroke="#704128" fill="#e4b475"><path d="M99 100H115V143H99ZM69 143H145L156 151H58Z"/><path d="M27 67L109 64 196 23 134 99 118 139 77 101 32 110 44 84Z"/><path fill="#bb7745" d="M44 84L196 23 77 101 32 110ZM79 104L115 89 117 124Z"/><path fill="#ffe2a6" d="M44 84L196 23 93 86 55 96Z"/><path fill="#744833" d="M93 65L113 57 128 59 104 73Z"/><path d="M49 74L37 53 56 56 72 69ZM70 96L55 120 79 113 91 89Z"/></g>`],
+['Goldenes Sternentablett','Temu','Ein goldenes Dekotablett mit Sternenmuster für Kerzen und kleine Schätze.','https://www.temu.com/de/goldener-altar-kerzenstander-tablett---geschnitzter-kerzenstander-platte-sternen--muster-dekorative-platte-kristall-schmuck-tischplatte-heim-ornament-g-607654470619742.html?_oak_rec_sku=107106954923315&spec_gallery_id=51191222359','#f6e1de',
+`<g stroke="#996024" transform="rotate(-12 110 85)"><ellipse cx="110" cy="94" rx="87" ry="53" fill="#c0822e"/><ellipse cx="110" cy="86" rx="88" ry="53" fill="#ffdd7d"/><ellipse cx="110" cy="86" rx="78" ry="45" fill="#efb84d"/><ellipse cx="110" cy="86" rx="71" ry="40" fill="none" stroke-dasharray="2 5"/><path fill="#ffefae" d="M110 49L119 75 153 63 129 83 171 89 126 95 146 112 117 101 110 123 103 101 74 111 94 94 50 86 94 80 75 61 103 74Z"/><circle cx="110" cy="86" r="9" fill="#da922d"/></g>`]
+]
+</script>
+<script>
+const $=s=>document.querySelector(s),heart='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21L3 12C-2 5 7 -1 12 6C17 -1 26 5 21 12Z"/></svg>'
+let fav=[],only=false,last=-1,falling=!matchMedia('(prefers-reduced-motion: reduce)').matches
+try{fav=JSON.parse(localStorage.steveXmas26||'[]')}catch{}
+function card(i){
+let [title,shop,info,url,bg,art]=gifts[i]
+return `<figure style="background:${bg}"><svg viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="155" rx="68" ry="7" fill="#19284b14"/><path fill="#fff" d="M22 33l3 10 8 3-8 3-3 10-3-10-8-3 8-3ZM192 55l3 7 6 3-6 2-3 8-2-8-7-2 7-3ZM34 121l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/><g stroke="#292547" stroke-width="2" stroke-linejoin="round">${art}</g></svg><button data-i="${i}" aria-label="${title} merken" aria-pressed="${fav.includes(i)}">${heart}</button></figure><aside><strong>${shop}</strong><h3>${title}</h3><p>${info}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Zum Shop ↗</a></aside>`
+}
+function render(){
+$('#all').setAttribute('aria-pressed',!only)
+$('#saved').setAttribute('aria-pressed',only)
+$('#saved').innerHTML=heart+' Gemerkt ('+fav.length+')'
+$('#grid').innerHTML=gifts.map((g,i)=>only&&!fav.includes(i)?'':'<article>'+card(i)+'</article>').join('')||'<p>Tippe auf ein Herz, um einen Wunsch auf diesem Gerät zu merken.</p>'
+}
+$('#grid').onclick=e=>{let b=e.target.closest('button');if(!b)return;let i=+b.dataset.i;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.steveXmas26=JSON.stringify(fav)}catch{}render();($('#grid button[data-i="'+i+'"]')||$('#saved')).focus({preventScroll:true})}
+$('#all').onclick=()=>{only=false;render()}
+$('#saved').onclick=()=>{only=true;render()}
+render()
+const modal=$('dialog')
+$('#surprise').onclick=$('#again').onclick=()=>{let n;do{n=Math.floor(Math.random()*5)}while(n===last);last=n;$('#pick').innerHTML=card(n);modal.showModal()}
+$('#close').onclick=()=>modal.close()
+for(let i=0;i<88;i++){let f=document.createElement('i'),d=rand()*3+1;f.style.cssText='left:'+rand()*100+'%;width:'+d+'px;height:'+d+'px;animation-duration:'+(9+rand()*12)+'s;animation-delay:-'+rand()*20+'s;opacity:'+rand();$('header').append(f)}
+function snow(){ $('header').classList.toggle('still',!falling);$('#snow').textContent='❄  Schnee '+(falling?'stoppen':'starten')}
+$('#snow').onclick=()=>{falling=!falling;snow()};snow()
+</script></html>
