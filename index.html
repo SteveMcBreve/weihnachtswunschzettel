@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Steves Wunschzettel · Weihnachten 2026</title>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Steve & Lici · Wunschzettel · Weihnachten 2026</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#13294a;font:16px Arial,sans-serif}header{position:relative;isolation:isolate;text-align:center;height:clamp(420px,31.25vw,580px);overflow:hidden;color:#fff9e9;background:#081732}#night{position:absolute;inset:0;width:100%;height:100%;z-index:-2}button,a{cursor:pointer;font:600 15px Arial;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;text-decoration:none;background:none;transition:.2s}button:hover,a:hover{transform:translateY(-2px)}nav,main{width:min(1120px,89%);margin:auto}nav{display:flex;justify-content:space-between;padding-top:24px;align-items:center}nav b{font: bold 23px Georgia;display:flex;align-items:center;gap:10px}nav button{border:1px solid #ffffff50;background:#ffffff0c;padding:9px 15px;border-radius:25px;font-size:13px}svg{vertical-align:middle}
 small{display:block;color:#ffdc95;text-transform:uppercase;font:bold 12px Arial;letter-spacing:3px;margin-top:clamp(36px,3.8vw,80px)}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(50px,5.25vw,98px);letter-spacing:-.045em;margin:14px 0 27px;font-weight:normal}.red{background:#bc303e;color:white;border-radius:32px;padding:15px 24px;box-shadow:0 4px 0 #781f2b}.red:hover{background:#d03c49}
@@ -6,13 +6,28 @@ section{display:flex;align-items:center;justify-content:space-between;margin:12p
 #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}article,dialog{background:white;border-radius:21px;overflow:hidden;border:1px solid #e8e4da;box-shadow:0 5px 13px #12294a08;color:inherit}article{display:flex;flex-direction:column}figure{position:relative;margin:0;display:grid;place-items:center;height:205px}figure button,#close{position:absolute;right:14px;top:14px;border-radius:50%;background:#fffc;width:39px;height:39px}figure button[aria-pressed=true]{color:#bf3246}figure button[aria-pressed=true] svg{fill:currentColor}figure>svg{height:92%;width:80%;transition:.35s}article:hover figure>svg{transform:scale(1.05)}aside{padding:22px;display:flex;flex-direction:column;flex:1}strong{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#a4343b}h3{font-size:24px;margin:8px 0 0;letter-spacing:-.6px}p{line-height:1.55;color:#516073;margin:11px 0 22px;font-size:15px}a{margin-top:auto;align-self:start;border-bottom:1px solid #b1bdc9;padding-bottom:4px}footer{text-align:center;padding:56px 0;color:#9e3841;font:italic 22px Georgia}dialog{padding:0;width:min(380px,92%);overflow:auto}dialog::backdrop{background:#05132cc9}dialog figure button{display:none}#close{font-size:25px}#again{margin:0 22px 24px;color:#a4343b}i{position:absolute;border-radius:50%;background:white;animation:fall linear infinite;pointer-events:none;top:-10px;z-index:-1}@keyframes fall{to{transform:translate(40px,590px)}}.still i{animation-play-state:paused}
 @media(max-width:950px){#grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){#grid{grid-template-columns:1fr}section{flex-wrap:wrap;gap:16px;margin-top:20px}h2{font-size:30px}h1{font-size:clamp(40px,10.8vw,56px);max-width:370px;margin:12px auto 20px;line-height:1}header{height:470px;background:linear-gradient(#081732,#214977)}#night{height:300px;top:auto;width:960px;left:auto;right:-118px;mask-image:linear-gradient(transparent,#000 36%)}small{margin-top:42px;font-size:10px}nav b{font-size:20px}nav button{font-size:12px;padding:8px 10px}.red{font-size:14px;padding:13px 18px}figure{height:194px}}
+.people{display:flex;justify-content:center;gap:6px;margin:-12px auto 18px;width:fit-content;background:#102745de;border:1px solid #ffffff55;border-radius:28px;padding:4px}.people button{padding:9px 23px;border-radius:24px}.people [aria-pressed=true]{color:#122746;background:#fff2cf}
+section{flex-wrap:wrap;gap:14px}section div{flex-wrap:wrap}#add,.primary{background:#ae293a;color:white;border:0;border-radius:30px;padding:12px 19px}
+#empty{grid-column:1/-1;text-align:center;padding:35px 20px;background:#fffaf0;border:1px dashed #caab75;border-radius:18px}
+#empty span{font-size:38px}#editor{width:min(440px,93%);padding:24px}label{display:block;font-weight:bold;font-size:14px;margin:17px 0}input,textarea{width:100%;margin-top:7px;border:1px solid #acb7c5;padding:11px;border-radius:10px;font:16px Arial;color:inherit}textarea{resize:vertical}form div,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools{margin-top:18px;border-top:1px solid #ede8dd;padding-top:12px}.tools button,.tools a{font-size:13px;border:0;padding:4px;color:#983043}
+#help,form p,#status{font-size:14px}#help{margin:28px auto;max-width:760px;line-height:1.55}summary{cursor:pointer;font-weight:bold}aside{overflow-wrap:anywhere}#status:empty,#err:empty{display:none}#err{color:#98203a}#surprise:disabled{opacity:.7;cursor:default}
+@media(max-width:700px){small{margin-top:24px}.people{margin:0 auto 15px}section div{gap:6px}section button,#add{padding:10px 12px;font-size:13px}#add{order:-1}h1{max-width:310px}#night{bottom:-5px}}
 </style>
 <header><svg id="night" viewBox="0 0 1600 500" preserveAspectRatio="none" aria-hidden="true"></svg>
 <nav><b><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="#ffda91" stroke-width="2" stroke-linejoin="round"><path d="M15 5L7 15H11L4 23H26L19 15H23ZM15 23V29M10 29H20"/><circle cx="15" cy="3" r="2"/></svg>Winterpost</b><button id="snow"></button></nav>
-<small>✦ &nbsp; Weihnachten 2026 &nbsp; ✦</small><h1>Steves Wunschzettel</h1><button class="red" id="surprise"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8H22V12H2ZM4 12V22H20V12M12 8V22M12 8C1 8 5 -5 12 8C19 -5 23 8 12 8"/></svg>Überrasch mich</button></header>
-<main><section><h2>Meine Wünsche</h2><div><button id="all">Alle (5)</button><button id="saved"></button></div></section><div id="grid"></div></main>
+<small>✦ &nbsp; Weihnachten 2026 &nbsp; ✦</small><h1>Steves Wunschzettel</h1><div class="people" role="group" aria-label="Wunschzettel auswählen"><button id="steve">Steve</button><button id="lici">Lici</button></div><button class="red" id="surprise"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8H22V12H2ZM4 12V22H20V12M12 8V22M12 8C1 8 5 -5 12 8C19 -5 23 8 12 8"/></svg>Überrasch mich</button></header>
+<main><section><h2 id="heading"></h2><div><button id="all">Alle (5)</button><button id="saved"></button><button id="add">＋ Wunsch hinzufügen</button></div></section><p id="status" role="status"></p><div id="grid"></div>
+<details id="help"><summary>Wie wird ein Wunsch für alle sichtbar?</summary>
+<p>Neue Wünsche bleiben zunächst in diesem Browser. Wähle auf der Karte „Auf GitHub teilen“ und bestätige den vorausgefüllten Eintrag mit deinem GitHub-Konto. Titel, Link und Beschreibung sind dann auf GitHub öffentlich. Teile keine privaten Daten.</p>
+<p>Einträge von SteveMcBreve erscheinen nach dem Neuladen automatisch auf dem Wunschzettel. Bei anderen Konten muss Steve zuerst auf GitHub das Label „Wunsch“ vergeben. Zum Entfernen den Eintrag auf GitHub schließen. Die Herzen bleiben privat.</p></details></main>
+<dialog id="editor" aria-labelledby="editTitle"><form><h3 id="editTitle"></h3>
+<label>Wunsch<input id="name" required maxlength="80" placeholder="z. B. ein neues Würfelset"></label>
+<label>Shop-Link (optional)<input id="url" type="url" maxlength="700" placeholder="https://…" pattern="https://.+" title="Bitte einen Link mit https:// eingeben"></label>
+<label>Beschreibung (optional)<textarea id="note" rows="3" maxlength="280"></textarea></label>
+<p>Du speicherst den Wunsch in diesem Browser. Anschließend kannst du ihn über GitHub öffentlich teilen.</p>
+<p id="err" role="alert"></p><div><button class="primary">Wunsch speichern</button><button type="button" id="cancel">Abbrechen</button></div></form></dialog>
 <footer>✧ &nbsp; Frohe Weihnachten! &nbsp; ✧</footer>
-<dialog><div id="pick"></div><button id="close" aria-label="Schließen">×</button><button id="again">Noch einmal würfeln ↻</button></dialog>
+<dialog id="random"><div id="pick"></div><button id="close" aria-label="Schließen">×</button><button id="again">Noch einmal würfeln ↻</button></dialog>
 <script>
 let seed=2012
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -82,25 +97,131 @@ const gifts=[
 </script>
 <script>
 const $=s=>document.querySelector(s),heart='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21L3 12C-2 5 7 -1 12 6C17 -1 26 5 21 12Z"/></svg>'
-let fav=[],only=false,last=-1,falling=!matchMedia('(prefers-reduced-motion: reduce)').matches
-try{fav=JSON.parse(localStorage.steveXmas26||'[]')}catch{}
-function card(i){
-let [title,shop,info,url,bg,art]=gifts[i]
-return `<figure style="background:${bg}"><svg viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="155" rx="68" ry="7" fill="#19284b14"/><path fill="#fff" d="M22 33l3 10 8 3-8 3-3 10-3-10-8-3 8-3ZM192 55l3 7 6 3-6 2-3 8-2-8-7-2 7-3ZM34 121l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/><g stroke="#292547" stroke-width="2" stroke-linejoin="round">${art}</g></svg><button data-i="${i}" aria-label="${title} merken" aria-pressed="${fav.includes(i)}">${heart}</button></figure><aside><strong>${shop}</strong><h3>${title}</h3><p>${info}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Zum Shop ↗</a></aside>`
+let falling=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const repo='SteveMcBreve/weihnachtswunschzettel'
+const names={steve:'Steve',lici:'Lici'}
+const read=k=>{try{let data=JSON.parse(localStorage.getItem(k));return Array.isArray(data)?data:[]}catch{return []}}
+const escapeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const key='winterpost2026.drafts'
+let drafts=read(key),published=[],person,items,fav,only,last,editing,loadError=''
+const giftArt='<rect x="49" y="66" width="122" height="83" rx="7" fill="#b3374b"/><path d="M110 57C30 58 68 -25 110 57C152 -25 190 58 110 57" fill="#f3c572"/><rect x="40" y="54" width="140" height="26" rx="5" fill="#db4959"/><path d="M97 54H123V149H97Z" fill="#ffe29a"/>'
+function validLink(url){
+ if(!url)return true
+ try{const u=new URL(url);return /^https:\/\//.test(url)&&!u.username&&!u.password&&u.protocol==='https:'&&url.length<=700}catch{return false}
 }
+function issueWish(issue){
+ if(issue.pull_request||issue.state!=='open'||(issue.user.login!=='SteveMcBreve'&&!issue.labels.some(l=>l.name==='Wunsch')))return
+ const match=/^\[(Steve|Lici)\] (.+)$/.exec(issue.title)
+ const body=(issue.body||'').replaceAll('\r','').trim().match(/^<!-- winterpost:([a-f0-9-]{36}) -->\nLink: ([^\n]+)(?:\n\n([\s\S]*))?$/)
+ if(!match||!body)return
+ const [,name,title]=match,[,id,link,note='']=body,url=link==='-'?'':link
+ if(!title.trim()||title.length>80||note.length>280||!validLink(url))return
+ return {person:name.toLowerCase(),title,id,url,note,number:issue.number}
+}
+function shareLink(w){
+ const u=new URL('https://github.com/'+repo+'/issues/new')
+ u.searchParams.set('title','['+names[w.person]+'] '+w.title)
+ u.searchParams.set('body','<!-- winterpost:'+w.id+' -->\nLink: '+(w.url||'-')+'\n\n'+w.note)
+ return escapeText(u.href)
+}
+function favKey(){return person==='steve'?'steveXmas26':'liciXmas26'}
+function card(i,actions=true){
+ const w=items[i],id=w.id
+ const controls=!actions||w.base?'':w.number?'<div class="tools"><a target="_blank" rel="noopener noreferrer" href="https://github.com/'+repo+'/issues/'+w.number+'">GitHub-Eintrag ↗</a></div>':
+ '<div class="tools"><button data-edit="'+i+'">Bearbeiten</button><button data-remove="'+i+'">Löschen</button><a target="_blank" rel="noopener noreferrer" href="'+shareLink(w)+'">Auf GitHub teilen ↗</a></div>'
+ let [title,shop,info,url,bg,art]=w.base||[w.title,(w.number?'':'Nur hier · ')+(w.url?new URL(w.url).hostname:'Wunsch'),w.note,w.url,person==='lici'?'#f7dfe7':'#dceee9',giftArt]
+ ;[title,shop,info,url]=[title,shop,info,url].map(escapeText)
+return `<figure style="background:${bg}"><svg viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="155" rx="68" ry="7" fill="#19284b14"/><path fill="#fff" d="M22 33l3 10 8 3-8 3-3 10-3-10-8-3 8-3ZM192 55l3 7 6 3-6 2-3 8-2-8-7-2 7-3ZM34 121l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/><g stroke="#292547" stroke-width="2" stroke-linejoin="round">${art}</g></svg><button data-i="${i}" aria-label="${title} merken" aria-pressed="${fav.includes(id)}">${heart}</button></figure><aside><strong>${shop}</strong><h3>${title}</h3><p>${info}</p>${url?'<a target="_blank" rel="noopener noreferrer" href="'+url+'">Zum Shop ↗</a>':''}${controls}</aside>`
+}
+
 function render(){
-$('#all').setAttribute('aria-pressed',!only)
-$('#saved').setAttribute('aria-pressed',only)
-$('#saved').innerHTML=heart+' Gemerkt ('+fav.length+')'
-$('#grid').innerHTML=gifts.map((g,i)=>only&&!fav.includes(i)?'':'<article>'+card(i)+'</article>').join('')||'<p>Tippe auf ein Herz, um einen Wunsch auf diesem Gerät zu merken.</p>'
+ const name=names[person]
+ items=person==='steve'?gifts.map((base,id)=>({base,id})):[]
+ items.push(...published.filter(w=>w.person===person),...drafts.filter(w=>w.person===person&&!published.some(p=>p.id===w.id)))
+ $('h1').textContent=name+'s Wunschzettel'
+ $('#heading').textContent=name+'s Wünsche'
+ for(const k of Object.keys(names))$('#'+k).setAttribute('aria-pressed',person===k)
+ $('#all').textContent='Alle ('+items.length+')'
+ $('#all').setAttribute('aria-pressed',!only)
+ $('#saved').setAttribute('aria-pressed',only)
+ $('#saved').innerHTML=heart+' Gemerkt ('+items.filter(w=>fav.includes(w.id)).length+')'
+ $('#surprise').disabled=!items.length
+ $('#grid').innerHTML=items.map((w,i)=>only&&!fav.includes(w.id)?'':'<article>'+card(i)+'</article>').join('')||
+ '<div id="empty"><span aria-hidden="true">🎁</span><h3>'+(only?'Noch nichts gemerkt':'Der erste Wunsch für '+name)+'</h3><p>'+(only?'Tippe bei einem Wunsch auf das Herz.':'Was darf für '+name+' unter dem Weihnachtsbaum liegen?')+'</p><button class="primary" data-empty="1">'+(only?'Alle Wünsche ansehen':'Ersten Wunsch hinzufügen')+'</button></div>'
+ $('#status').textContent=loadError
 }
-$('#grid').onclick=e=>{let b=e.target.closest('button');if(!b)return;let i=+b.dataset.i;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.steveXmas26=JSON.stringify(fav)}catch{}render();($('#grid button[data-i="'+i+'"]')||$('#saved')).focus({preventScroll:true})}
+const editor=$('#editor'),modal=$('#random')
+function selectPerson(){
+ editor.close();modal.close()
+ person=location.hash.toLowerCase()==='#lici'?'lici':'steve'
+ fav=read(favKey());only=false;last=null;render()
+}
+for(const k of Object.keys(names))$('#'+k).onclick=()=>{location.hash=k}
+window.addEventListener('hashchange',selectPerson)
+function edit(w){
+ editing=w
+ $('#editTitle').textContent='Wunsch für '+names[person]+(w?' bearbeiten':' hinzufügen')
+ $('#name').value=w?.title||'';$('#url').value=w?.url||'';$('#note').value=w?.note||''
+ $('#err').textContent='';editor.showModal();$('#name').focus()
+}
+$('#add').onclick=()=>edit()
+$('#cancel').onclick=()=>editor.close()
+function save(next){
+ try{localStorage.setItem(key,JSON.stringify(next));drafts=next;return true}
+ catch{ $(editor.open?'#err':'#status').textContent='Speichern fehlgeschlagen. Bitte erlaube lokalen Speicher im Browser.';return false }
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const title=$('#name').value.trim(),url=$('#url').value.trim(),note=$('#note').value.trim()
+ if(!title||!validLink(url)){$('#err').textContent='Bitte einen Namen und bei Bedarf einen gültigen HTTPS-Link ohne Zugangsdaten eintragen.';return}
+ const w={person,title,url,note,id:editing?.id||crypto.randomUUID()}
+ if(!save(editing?drafts.map(d=>d.id===w.id?w:d):[...drafts,w]))return
+ only=false;editor.close();render()
+ const row=$('#grid').children[items.findIndex(i=>i.id===w.id)]
+ row?.scrollIntoView({block:'center'})
+}
+$('#grid').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const {empty,edit:index,remove,i}=b.dataset
+ if(empty){if(only){only=false;render()}else edit();return}
+ if(index!==undefined)return edit(items[index])
+ if(remove!==undefined){
+ const w=items[remove]
+ if(confirm('„'+w.title+'“ aus diesem Browser löschen?')&&save(drafts.filter(d=>d.id!==w.id)))render()
+ return
+ }
+ const id=items[i].id
+ fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id]
+ render();try{localStorage.setItem(favKey(),JSON.stringify(fav))}catch{$('#status').textContent='Herzen bleiben nur bis zum Neuladen gespeichert.'}
+ ($('#grid button[data-i="'+i+'"]')||$('#saved')).focus({preventScroll:true})
+}
 $('#all').onclick=()=>{only=false;render()}
 $('#saved').onclick=()=>{only=true;render()}
-render()
-const modal=$('dialog')
-$('#surprise').onclick=$('#again').onclick=()=>{let n;do{n=Math.floor(Math.random()*5)}while(n===last);last=n;$('#pick').innerHTML=card(n);modal.showModal()}
+$('#surprise').onclick=$('#again').onclick=()=>{
+ if(!items.length)return
+ const choices=items.filter(w=>items.length===1||last!==w.id)
+ const w=choices[Math.floor(Math.random()*choices.length)]
+ last=w.id;$('#pick').innerHTML=card(items.indexOf(w),false)
+ $('#again').hidden=items.length===1;$('#again').style.display=items.length===1?'none':'inline-flex'
+ if(!modal.open)modal.showModal()
+}
 $('#close').onclick=()=>modal.close()
+selectPerson()
+async function loadWishes(){
+ try{
+ const list=[]
+ for(let page=1;page<=10;page++){
+ const res=await fetch('https://api.github.com/repos/'+repo+'/issues?state=open&per_page=100&page='+page,{credentials:'omit',referrerPolicy:'no-referrer'})
+ if(!res.ok)throw Error()
+ const issues=await res.json()
+ for(const issue of issues){const w=issueWish(issue);if(w&&!list.some(p=>p.id===w.id))list.push(w)}
+ if(issues.length<100)break
+ }
+ published=list;loadError=''
+ }catch{loadError='Öffentliche Ergänzungen konnten nicht geladen werden. Bitte lade die Seite später neu.'}
+ render()
+}
+loadWishes()
 for(let i=0;i<88;i++){let f=document.createElement('i'),d=rand()*3+1;f.style.cssText='left:'+rand()*100+'%;width:'+d+'px;height:'+d+'px;animation-duration:'+(9+rand()*12)+'s;animation-delay:-'+rand()*20+'s;opacity:'+rand();$('header').append(f)}
 function snow(){ $('header').classList.toggle('still',!falling);$('#snow').textContent='❄  Schnee '+(falling?'stoppen':'starten')}
 $('#snow').onclick=()=>{falling=!falling;snow()};snow()
